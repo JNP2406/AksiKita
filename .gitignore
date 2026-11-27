@@ -1,0 +1,42 @@
+*.log
+.DS_Store
+
+# Environment & sensitive configuration
+.env
+.env.*
+!.env.example
+
+# IDE & development files
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+
+# Authentication credentials
+/auth.json
+
+# Dependencies
+/node_modules
+/vendor
+
+# Generated frontend files
+/public/build
+/public/hot
+/public/storage
+
+# Uploaded user files
+/storage/app/private/
+/storage/app/public/
+
+# Storage generated files
+/storage/*.key
+/storage/pail
+
+# Development environment
+Homestead.json
+Homestead.yaml
+Thumbs.db

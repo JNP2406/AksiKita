@@ -1,0 +1,48 @@
+<?php
+
+return [
+    'page_title' => 'Beranda',
+    'hero_badge' => 'Bersama untuk Masa Depan yang Lebih Baik',
+    'hero_title_first' => 'Aksi Kecil.',
+    'hero_title_second' => 'Dampak Besar.',
+    'hero_description' => 'Bergabunglah dengan komunitas relawan dan organisasi yang peduli terhadap perubahan positif. Temukan kegiatan sosial yang sesuai dengan minatmu dan jadilah bagian dari perubahan bersama AksiKita.',
+    'explore_activities' => 'Jelajahi Kegiatan',
+    'explore_organizations' => 'Jelajahi Organisasi',
+
+    'carousel_label' => 'Kegiatan gotong royong AksiKita',
+    'photo_label' => 'Foto :number',
+    'photo_alt_1' => 'Relawan bersama menanam pohon',
+    'photo_alt_2' => 'Relawan bergotong royong membersihkan lingkungan',
+    'photo_alt_3' => 'Relawan mengemas bantuan sosial',
+    'carousel_caption_1' => 'Menjaga lingkungan bersama',
+    'carousel_caption_2' => 'Gotong royong di lingkungan kita',
+    'carousel_caption_3' => 'Berbagi kepedulian',
+    'previous' => 'Sebelumnya',
+    'next' => 'Berikutnya',
+
+    'get_involved' => 'AYO BERKONTRIBUSI',
+    'featured_activities' => 'Kegiatan Unggulan',
+    'featured_description' => 'Temukan kesempatan untuk berkontribusi dan menciptakan dampak nyata.',
+    'view_all' => 'Lihat Semua',
+    'view_all_activities' => 'Lihat Semua Kegiatan',
+    'view_details' => 'Lihat Detail',
+    'organization_fallback' => 'Organisasi',
+    'no_activities_title' => 'Belum Ada Kegiatan',
+    'no_activities_description' => 'Kegiatan relawan akan segera tersedia.',
+
+    'how_it_works' => 'CARA KERJANYA',
+    'start_making_difference' => 'Mulai Ciptakan Perubahan',
+    'how_description' => 'Mulai perjalanan relawanmu dalam tiga langkah sederhana.',
+    'step1_title' => 'Buat Akun',
+    'step1_description' => 'Daftarkan dirimu sebagai relawan dan lengkapi profil untuk memulai perjalanan sosialmu.',
+    'step2_title' => 'Temukan Kegiatan',
+    'step2_description' => 'Jelajahi berbagai kegiatan sosial dan pilih kesempatan yang sesuai dengan minatmu.',
+    'step3_title' => 'Ciptakan Dampak',
+    'step3_description' => 'Ikuti kegiatan, berkontribusi bersama relawan lain, dan ciptakan perubahan positif.',
+
+    'about_label' => 'TENTANG AKSIKITA',
+    'about_title' => 'Bersama, Kita Ciptakan Perubahan.',
+    'about_paragraph_1' => 'AksiKita adalah platform yang menghubungkan organisasi sosial dengan individu yang ingin berkontribusi sebagai relawan.',
+    'about_paragraph_2' => 'Melalui kolaborasi antara organisasi dan relawan, AksiKita membuka lebih banyak kesempatan untuk berbagi, membantu sesama, dan menciptakan dampak positif yang berkelanjutan.',
+    'join_movement' => 'Ikut Berkontribusi',
+];

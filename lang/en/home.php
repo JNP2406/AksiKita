@@ -1,0 +1,48 @@
+<?php
+
+return [
+    'page_title' => 'Home',
+    'hero_badge' => 'Together for a Better Tomorrow',
+    'hero_title_first' => 'Small Actions.',
+    'hero_title_second' => 'Big Impact.',
+    'hero_description' => 'Join a community of volunteers and organizations committed to positive change. Discover social activities that match your interests and become part of the movement with AksiKita.',
+    'explore_activities' => 'Explore Activities',
+    'explore_organizations' => 'Explore Organizations',
+
+    'carousel_label' => 'AksiKita community activities',
+    'photo_label' => 'Photo :number',
+    'photo_alt_1' => 'Volunteers planting trees together',
+    'photo_alt_2' => 'Volunteers cleaning their community together',
+    'photo_alt_3' => 'Volunteers packing social assistance supplies',
+    'carousel_caption_1' => 'Protecting the environment together',
+    'carousel_caption_2' => 'Working together for our community',
+    'carousel_caption_3' => 'Sharing kindness',
+    'previous' => 'Previous',
+    'next' => 'Next',
+
+    'get_involved' => 'GET INVOLVED',
+    'featured_activities' => 'Featured Activities',
+    'featured_description' => 'Discover opportunities to contribute and make a meaningful impact.',
+    'view_all' => 'View All',
+    'view_all_activities' => 'View All Activities',
+    'view_details' => 'View Details',
+    'organization_fallback' => 'Organization',
+    'no_activities_title' => 'No Activities Yet',
+    'no_activities_description' => 'Volunteer activities will be available soon.',
+
+    'how_it_works' => 'HOW IT WORKS',
+    'start_making_difference' => 'Start Making a Difference',
+    'how_description' => 'Begin your volunteering journey in three simple steps.',
+    'step1_title' => 'Create an Account',
+    'step1_description' => 'Sign up as a volunteer and complete your profile to begin your volunteering journey.',
+    'step2_title' => 'Find Activities',
+    'step2_description' => 'Explore social activities and choose opportunities that match your interests.',
+    'step3_title' => 'Make an Impact',
+    'step3_description' => 'Join activities, collaborate with fellow volunteers, and create positive change.',
+
+    'about_label' => 'ABOUT AKSIKITA',
+    'about_title' => 'Together, We Create Change.',
+    'about_paragraph_1' => 'AksiKita is a platform that connects social organizations with individuals who want to contribute as volunteers.',
+    'about_paragraph_2' => 'By bringing organizations and volunteers together, AksiKita creates more opportunities to give back, help others, and make a lasting positive impact.',
+    'join_movement' => 'Join the Movement',
+];
