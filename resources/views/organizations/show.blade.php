@@ -167,8 +167,17 @@
     ];
 
     $previousUrl = url()->previous();
-    $cameFromActivity = \Illuminate\Support\Str::startsWith($previousUrl, url('/activities/'));
-    $backUrl = $cameFromActivity ? $previousUrl : route('organizations.index');
+
+    if (\Illuminate\Support\Str::startsWith($previousUrl, url('/activities/'))) {
+        session(['organization_back_url' => $previousUrl]);
+    } elseif (!\Illuminate\Support\Str::startsWith($previousUrl, route('organizations.reviews', $organization))) {
+        session()->forget('organization_back_url');
+    }
+
+    $cameFromActivity = session()->has('organization_back_url');
+    $backUrl = $cameFromActivity
+        ? session('organization_back_url')
+        : route('organizations.index');
     $backLabel = $cameFromActivity
         ? __('activities.back_to_activities')
         : __('organizations.back_to_organizations');
@@ -253,7 +262,6 @@
 
             <div class="col-lg-8">
 
-                <!-- About Organization -->
                 <div class="org-detail-card">
 
                     <h2 class="org-section-title mb-1">
@@ -264,7 +272,6 @@
 
                 </div>
 
-                <!-- Published Activities -->
                 <div class="org-detail-card">
 
                     <h2 class="org-section-title mb-4">
@@ -314,7 +321,6 @@
 
                 </div>
 
-                <!-- Published Activity Reports -->
                 <div class="org-detail-card">
 
                     <h2 class="org-section-title mb-4">
@@ -382,7 +388,6 @@
 
             <div class="col-lg-4">
 
-                <!-- Organization Information -->
                 <div class="org-detail-card">
 
                     <h2 class="org-section-title mb-4">
@@ -439,7 +444,6 @@
 
                 </div>
 
-                <!-- Report Organization -->
                 <div class="org-detail-card">
 
                     <h2 class="org-section-title mb-3">
