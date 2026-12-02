@@ -242,9 +242,7 @@
                         {{ __('activities.about_activity') }}
                     </h2>
 
-                    <p class="detail-description mb-0">
-                        {{ $activity->description }}
-                    </p>
+                    <p class="detail-description mb-0">{{ $activity->description }}</p>
                 </div>
 
                 <div class="detail-card">
@@ -308,9 +306,7 @@
                         {{ __('activities.requirements') }}
                     </h2>
 
-                    <p class="detail-description mb-0">
-                        {{ $activity->requirements ?: __('activities.no_requirements') }}
-                    </p>
+                    <p class="detail-description mb-0">{{ $activity->requirements ?: __('activities.no_requirements') }}</p>
                 </div>
 
                 <div class="detail-card">
@@ -358,9 +354,7 @@
                         </div>
                     </div>
 
-                    <p class="organizer-description mb-4">
-                        {{ $organizer->description ?: __('activities.organization_fallback') }}
-                    </p>
+                    <p class="organizer-description mb-4">{{ $organizer->description ?: __('activities.organization_fallback') }}</p>
 
                     <a
                         href="{{ route('organizations.show', $organizer) }}"

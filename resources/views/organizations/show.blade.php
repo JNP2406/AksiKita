@@ -165,17 +165,24 @@
         'misleading_information' => __('organizations.reason_misleading_information'),
         'other' => __('organizations.reason_other'),
     ];
+
+    $previousUrl = url()->previous();
+    $cameFromActivity = \Illuminate\Support\Str::startsWith($previousUrl, url('/activities/'));
+    $backUrl = $cameFromActivity ? $previousUrl : route('organizations.index');
+    $backLabel = $cameFromActivity
+        ? __('activities.back_to_activities')
+        : __('organizations.back_to_organizations');
 @endphp
 
 <section class="org-detail-header">
     <div class="container">
 
         <a
-            href="{{ route('organizations.index') }}"
+            href="{{ $backUrl }}"
             class="org-detail-back"
         >
             <span class="org-detail-back-icon" aria-hidden="true">&lt;</span>
-            <span>{{ __('organizations.back_to_organizations') }}</span>
+            <span>{{ $backLabel }}</span>
         </a>
 
         <div class="d-flex align-items-center gap-4 flex-wrap mt-3">
