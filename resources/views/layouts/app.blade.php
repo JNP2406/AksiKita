@@ -129,7 +129,7 @@
 
         main {
             flex: 1;
-            animation: aksi-page-enter 0.24s ease-out both;
+            animation: aksi-page-enter 0.24s ease-out backwards;
         }
 
         @keyframes aksi-page-enter {

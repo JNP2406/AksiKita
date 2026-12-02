@@ -29,7 +29,7 @@ class AuthController extends Controller
 
         if (!Auth::attempt($credentials)) {
             throw ValidationException::withMessages([
-                'email' => __('auth.login_invalid_credentials'),
+                'email' => __('auth_page.login_invalid_credentials'),
             ]);
         }
 
