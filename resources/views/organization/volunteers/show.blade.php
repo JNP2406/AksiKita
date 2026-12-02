@@ -341,7 +341,7 @@
 
                         </div>
 
-                        <div class="row g-3 mb-3">
+                        <div class="row g-3 {{ $application->assigned_task ? 'mb-3' : 'mb-0' }}">
 
                             <div class="col-sm-6">
 
@@ -383,7 +383,7 @@
 
                         @if($application->assigned_task)
 
-                            <div class="bg-light rounded-3 p-3 mb-3">
+                            <div class="bg-light rounded-3 p-3 mb-0">
 
                                 <p class="fw-bold small mb-2">
                                     {{ __('organization.assigned_task') }}
@@ -396,13 +396,6 @@
                             </div>
 
                         @endif
-
-                        <a
-                            href="{{ route('organization.applications.index', $activity) }}"
-                            class="btn btn-outline-aksi btn-sm"
-                        >
-                            {{ __('organization.view_activity_applications') }}
-                        </a>
 
                     </div>
 
