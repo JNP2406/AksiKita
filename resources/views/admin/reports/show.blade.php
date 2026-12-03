@@ -199,13 +199,11 @@
 
                     <hr class="my-4">
 
-                    <h3 class="h6 fw-bold mb-3">
+                    <h3 class="h6 fw-bold mb-2">
                         {{ __('admin.report_description') }}
                     </h3>
 
-                    <p class="report-description mb-0">
-                        {{ $report->description }}
-                    </p>
+                    <p class="report-description mb-0">{{ $report->description }}</p>
 
                 </div>
 
@@ -281,10 +279,7 @@
                                 {{ __('admin.admin_notes') }}
                             </p>
 
-                            <p class="report-description mb-0">
-                                {{ $report->admin_notes
-                                    ?: __('admin.no_admin_notes') }}
-                            </p>
+                            <p class="report-description mb-0">{{ $report->admin_notes ?: __('admin.no_admin_notes') }}</p>
 
                         </div>
 
@@ -426,7 +421,7 @@
                     </p>
 
                     <a
-                        href="{{ route('admin.organizations.show', $report->organizationProfile) }}"
+                        href="{{ route('admin.organizations.show', $report->organizationProfile) . '?from_report=' . $report->id }}"
                         class="btn btn-outline-aksi w-100"
                     >
                         {{ __('admin.view_organization') }}

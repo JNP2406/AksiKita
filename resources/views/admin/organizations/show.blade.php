@@ -84,17 +84,27 @@
         'approved' => 'badge-approved',
         'rejected' => 'badge-rejected',
     ];
+
+    $fromReportId = request()->integer('from_report');
+
+    $backUrl = $fromReportId > 0
+        ? route('admin.reports.show', $fromReportId)
+        : route('admin.organizations.index');
+
+    $backLabel = $fromReportId > 0
+        ? __('admin.back_to_reports')
+        : __('admin.back_to_organizations');
 @endphp
 
 <section class="detail-header">
     <div class="container">
 
         <a
-            href="{{ route('admin.organizations.index') }}"
+            href="{{ $backUrl }}"
             class="aksi-back-link"
         >
             <span class="aksi-back-icon" aria-hidden="true">&lt;</span>
-            <span>{{ __('admin.back_to_organizations') }}</span>
+            <span>{{ $backLabel }}</span>
         </a>
 
         <h1 class="detail-title mt-2 mb-3">
@@ -610,4 +620,4 @@
 
 @endif
 
-@endsection
+@endsection 

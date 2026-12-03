@@ -108,8 +108,7 @@
 <section class="py-5">
     <div class="container">
 
-        <div class="d-flex justify-content-between
-                    align-items-center flex-wrap gap-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
             <h2 class="h4 fw-bold mb-0">
                 {{ __('admin.submitted_reports') }}
@@ -201,65 +200,56 @@
 
             <div class="report-item">
 
-                <div class="d-flex justify-content-between
-                            align-items-start flex-wrap gap-3">
+                <h3 class="report-title mb-2">
+                    {{ $report->organizationProfile->organization_name }}
+                </h3>
 
-                    <div class="flex-grow-1">
+                <p class="report-meta mb-2">
+                    <strong>
+                        {{ __('admin.reported_by') }}:
+                    </strong>
+                    {{ $report->user->name }}
+                </p>
 
-                        <h3 class="report-title mb-2">
-                            {{ $report->organizationProfile->organization_name }}
-                        </h3>
+                <p class="report-meta mb-2">
+                    <strong>
+                        {{ __('admin.reason_label') }}:
+                    </strong>
+                    {{ $reasonLabels[$report->reason]
+                        ?? ucfirst($report->reason) }}
+                </p>
 
-                        <p class="report-meta mb-2">
-                            <strong>
-                                {{ __('admin.reported_by') }}:
-                            </strong>
-                            {{ $report->user->name }}
-                        </p>
+                <p class="text-muted mb-3">
+                    {{ \Illuminate\Support\Str::limit($report->description, 160) }}
+                </p>
 
-                        <p class="report-meta mb-2">
-                            <strong>
-                                {{ __('admin.reason_label') }}:
-                            </strong>
-                            {{ $reasonLabels[$report->reason]
-                                ?? ucfirst($report->reason) }}
-                        </p>
+                <div class="d-flex align-items-center flex-wrap gap-3">
 
-                        <p class="text-muted mb-3">
-                            {{ \Illuminate\Support\Str::limit($report->description, 160) }}
-                        </p>
+                    <span class="report-status report-{{ $report->status }}">
+                        {{ $statusLabels[$report->status]
+                            ?? ucfirst($report->status) }}
+                    </span>
 
-                        <div class="d-flex align-items-center flex-wrap gap-3">
+                    <span class="report-meta">
+                        {{ $report->created_at->format('d M Y, H:i') }}
+                    </span>
 
-                            <span class="report-status report-{{ $report->status }}">
-                                {{ $statusLabels[$report->status]
-                                    ?? ucfirst($report->status) }}
-                            </span>
+                    @if($report->evidence_path)
 
-                            <span class="report-meta">
-                                {{ $report->created_at->format('d M Y, H:i') }}
-                            </span>
+                        <span class="report-meta">
+                            {{ __('admin.evidence_attached') }}
+                        </span>
 
-                            @if($report->evidence_path)
-
-                                <span class="report-meta">
-                                    {{ __('admin.evidence_attached') }}
-                                </span>
-
-                            @endif
-
-                        </div>
-
-                    </div>
-
-                    <a
-                        href="{{ route('admin.reports.show', $report) }}"
-                        class="btn btn-aksi"
-                    >
-                        {{ __('admin.view_details') }}
-                    </a>
+                    @endif
 
                 </div>
+
+                <a
+                    href="{{ route('admin.reports.show', $report) }}"
+                    class="btn btn-aksi mt-4"
+                >
+                    {{ __('admin.view_details') }}
+                </a>
 
             </div>
 
