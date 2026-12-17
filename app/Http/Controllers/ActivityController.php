@@ -10,12 +10,26 @@ class ActivityController extends Controller
 {
     public function index(Request $request): View
     {
+        $now = now('Asia/Jakarta');
+
         $query = Activity::with('organizationProfile')
             ->where('status', 'published')
             ->whereHas('organizationProfile', function ($query) {
                 $query->where('verification_status', 'approved')
                     ->where('is_suspended', false);
+            })
+            ->where(function ($query) use ($now) {
+                $query->whereDate('activity_date', '>', $now->toDateString())
+                    ->orWhere(function ($query) use ($now) {
+                        $query->whereDate('activity_date', $now->toDateString())
+                            ->where('end_time', '>', $now->format('H:i:s'));
+                    });
             });
+
+        $categories = (clone $query)
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category');
 
         if ($request->filled('search')) {
             $query->where('title', 'like', '%' . $request->search . '%');
@@ -37,11 +51,6 @@ class ActivityController extends Controller
             ->orderBy('activity_date', 'asc')
             ->paginate(9)
             ->withQueryString();
-
-        $categories = Activity::where('status', 'published')
-            ->distinct()
-            ->orderBy('category')
-            ->pluck('category');
 
         return view('activities.index', compact(
             'activities',
